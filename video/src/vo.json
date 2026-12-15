@@ -1,0 +1,42 @@
+{
+ "alone": {
+  "text": "You miss a shot. Then another one. And there is nobody there to tell you why.",
+  "sec": 3.958375
+ },
+ "meet": {
+  "text": "This is Sport swing. A jump shot coach that runs in your browser.",
+  "sec": 3.831917
+ },
+ "record": {
+  "text": "Prop up your phone or laptop, press record, and take your shot.",
+  "sec": 3.66075
+ },
+ "track": {
+  "text": "It finds the shot by itself, and follows your body through every frame.",
+  "sec": 4.040917
+ },
+ "phases": {
+  "text": "It marks the dip, the set point, the release, and the landing.",
+  "sec": 3.128125
+ },
+ "measure": {
+  "text": "Then it measures what coaches look for. Knee bend, elbow, timing, balance.",
+  "sec": 4.292042
+ },
+ "one": {
+  "text": "And it tells you, out loud, the one thing to work on first.",
+  "sec": 3.321417
+ },
+ "orbit": {
+  "text": "Want to see the whole motion? Walk around a jump shot in 3D, as slow as you like.",
+  "sec": 4.93925
+ },
+ "private": {
+  "text": "Your video stays on your device. No account. Nothing to install.",
+  "sec": 3.95125
+ },
+ "go": {
+  "text": "Sport swing dot app. Go take a shot.",
+  "sec": 2.310167
+ }
+}

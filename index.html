@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+// older links opened the app at the bare address: send them on
+if (/^#(basketball-coach|premier-|golf|build|sim-|hub)/.test(location.hash)) location.replace('app.html' + location.hash);
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sportswing: a jump shot coach in your browser</title>
+<meta name="description" content="Film one jump shot with your phone or laptop and hear the one thing to fix next. Your video stays on your device. No account, nothing to install.">
+<link rel="canonical" href="https://sportswing.app/">
+<meta name="theme-color" content="#0b6b4c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Film one shot. Hear what to fix.">
+<meta property="og:description" content="A jump shot coach that runs in your browser. Your video stays on your device.">
+<meta property="og:url" content="https://sportswing.app/">
+<meta property="og:image" content="https://sportswing.app/site/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="site/icon-180.png">
+<link rel="preload" href="site/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="./" aria-label="Sportswing home"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 25C8 6 24 1 33 12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="34" cy="17" r="5.4" fill="#ff7a2f"/></svg>Sportswing</a>
+  <nav aria-label="Main"><a href="#video">Video</a><a href="#film">How to film</a><a href="#checks">What it checks</a><a class="go" href="app.html#basketball-coach">Open the coach</a></nav>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h">
+  <div class="say">
+    <h1 id="h">Film one shot. <span>Hear what to fix.</span></h1>
+    <p>Sportswing is a jump shot coach that runs in your browser. Prop up a phone or laptop, shoot, and it tells you out loud the one thing to work on first.</p>
+    <div class="act"><a class="btn" href="app.html#basketball-coach">Record a shot</a><a class="txt" href="#video">Watch the video</a></div>
+  </div>
+
+  <div class="strip" id="strip"></div>
+
+  <div class="floor">
+    <div class="phases" id="phases" role="group" aria-label="Moments in the shot">
+      <button type="button" data-p="ready">Ready</button><button type="button" data-p="dip">Dip</button><button type="button" data-p="set">Set point</button><button type="button" data-p="release" aria-pressed="true">Release</button><button type="button" data-p="follow">Follow&#8209;through</button><button type="button" data-p="landing">Landing</button>
+    </div>
+    <div class="read">
+      <p class="num" id="rNum">Elbow 149°</p>
+      <p class="line" id="rSay" aria-live="polite">Nearly full extension. Reach a touch higher through the ball.</p>
+      <button class="hear" id="hear" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M8 5.5v13l11-6.5z"/><path class="off" d="M7 6h10v12H7z"/></svg><span>Hear the coach</span></button>
+    </div>
+    <p class="fine">A real result. The shooter is our 3D player, filmed side-on and run through the coach like any other clip.</p>
+  </div>
+</section>
+
+<section class="film" id="video" aria-labelledby="hv">
+  <h2 id="hv">See it work in under a minute</h2>
+  <video controls playsinline preload="none" poster="site/poster.jpg" width="1920" height="1080">
+    <source src="media/explainer.mp4" type="video/mp4">
+    <track kind="captions" srclang="en" label="English" src="media/explainer.vtt">
+  </video>
+</section>
+
+<section class="heard" aria-labelledby="hh">
+  <div>
+    <h2 id="hh">One fix, not a report card</h2>
+    <p>Ten notes at once help nobody. The coach checks your whole shot, picks the first thing worth fixing, says how, and gives you a drill. It talks, so you can stay on the court.</p>
+    <p>The full list is on screen if you want it.</p>
+  </div>
+  <blockquote id="script" aria-label="What the coach said about the shot above"></blockquote>
+  <figure><picture><source media="(max-width:700px)" srcset="site/ui-phone.webp" width="780" height="1320"><img src="site/ui-result.webp" alt="The Shot coach showing a tracked shot at the release, with 6 of 8 checkpoints on target and the release marked as the first thing to work on." width="1440" height="900" loading="lazy"></picture></figure>
+</section>
+
+<section class="place" id="film" aria-labelledby="hp">
+  <div class="ptext">
+    <h2 id="hp">Where to put the camera</h2>
+    <div class="seg" role="radiogroup" aria-label="Camera position">
+      <label><input type="radio" name="cam" value="side" checked><span>Side-on</span></label><label><input type="radio" name="cam" value="front"><span>Facing you</span></label>
+    </div>
+    <div class="pside"><p class="big">Start here. It can judge eight of the ten checks.</p><p>Stand the camera on your shooting-hand side, about 4 m away and level with your hips. It misses two things: whether your elbow is in line, and how wide your feet are.</p></div>
+    <div class="pfront"><p class="big">Use this to check your elbow and your feet.</p><p>Put the camera in front of you, far enough back to fit your feet and your raised hands. It cannot judge your arc from here, and the set point is a rough guess.</p></div>
+    <ul>
+      <li>Get your whole body in, from your feet to your fingertips at the top.</li>
+      <li>Prop the camera so it stays still. Film at normal speed.</li>
+      <li>Set the countdown to 10 seconds so you can walk into place.</li>
+      <li>Take several shots in one clip if you like. It finds each one.</li>
+    </ul>
+  </div>
+  <svg class="court" viewBox="0 0 620 640" preserveAspectRatio="xMidYMin slice" role="img" aria-label="A court from above, with the shooter at the free-throw line and the camera position marked.">
+    <rect y="-400" width="620" height="1600" fill="#0b6b4c"/>
+    <path d="M30 46V1200M590 46V1200" stroke="#fff" stroke-width="5"/>
+    <path d="M30 46H590" stroke="#fff" stroke-width="5"/>
+    <path d="M60 46V120C90 470 530 470 560 120V46" fill="none" stroke="#fff" stroke-width="5"/>
+    <path d="M220 340A90 90 0 0 0 400 340Z" fill="#ff9db6" stroke="#fff" stroke-width="5"/>
+    <rect x="200" y="46" width="220" height="294" fill="#ff9db6" stroke="#fff" stroke-width="5"/>
+    <path d="M270 74H350" stroke="#0a2e22" stroke-width="6"/><circle cx="310" cy="92" r="15" fill="none" stroke="#ff7a2f" stroke-width="6"/>
+    <path class="cone cs" d="M492 372L268 262V482Z"/><path class="cone cf" d="M310 150L206 412H414Z"/>
+    <g class="man"><ellipse cx="310" cy="372" rx="31" ry="17" fill="#fff"/><circle cx="310" cy="370" r="13" fill="#0a2e22"/><circle cx="325" cy="345" r="11" fill="#ff7a2f"/></g>
+    <g class="cam cs"><rect x="484" y="350" width="22" height="44" rx="5" fill="#0a2e22" stroke="#fff" stroke-width="4"/><path d="M490 520H310M310 512v16M490 512v16" stroke="#fff" stroke-width="4"/><text x="400" y="556" text-anchor="middle">about 4 m</text></g>
+    <g class="cam cf"><rect x="288" y="132" width="44" height="22" rx="5" fill="#0a2e22" stroke="#fff" stroke-width="4"/></g>
+  </svg>
+</section>
+
+<section class="checks" id="checks" aria-labelledby="hc">
+  <h2 id="hc">Ten checks, the ones coaches teach</h2>
+  <dl>
+    <div><dt>Legs</dt><dd>Do your knees bend enough to drive the ball?</dd></div>
+    <div><dt>Release</dt><dd>Does your arm finish straight, or stop short?</dd></div>
+    <div><dt>Set point</dt><dd>Is there an L in your arm before it goes up?</dd></div>
+    <div><dt>Elbow</dt><dd>Is it under the ball, or out to the side?</dd></div>
+    <div><dt>Timing</dt><dd>Does the ball leave on the way up?</dd></div>
+    <div><dt>Follow-through</dt><dd>Do you hold the finish, with the wrist down?</dd></div>
+    <div><dt>Arc</dt><dd>Does your arm finish high, or flat?</dd></div>
+    <div><dt>Balance</dt><dd>Do you land where you took off?</dd></div>
+    <div><dt>Rhythm</dt><dd>Is it one motion, or does the ball stall?</dd></div>
+    <div><dt>Stance</dt><dd>Are your feet about as wide as your shoulders?</dd></div>
+  </dl>
+  <p>These are estimates read from ordinary video. When the angle or the light hides something, the coach says it could not judge it.</p>
+</section>
+
+<section class="orbit" aria-labelledby="ho">
+  <div>
+    <h2 id="ho">Walk around a jump shot</h2>
+    <p>The app has a one-motion jumper from 15 feet in 3D. Slow it to a tenth of real speed, stop it at any moment and look from wherever you want.</p>
+    <a class="txt" href="app.html#premier-basketball-jump-shot">Open the 3D jump shot</a>
+  </div>
+  <video id="orb" muted loop playsinline preload="none" poster="site/orbit.webp" width="1280" height="720" aria-label="The camera circles a 3D player taking a jump shot in slow motion."><source src="site/orbit.mp4" type="video/mp4"></video>
+</section>
+
+<section class="end" aria-labelledby="he">
+  <h2 id="he">Your video stays with you</h2>
+  <p>The tracking runs inside the page, on your own phone or laptop. Nothing is uploaded and no sound is recorded. There is no account to make and nothing to install.</p>
+  <a class="btn" href="app.html#basketball-coach">Record a shot</a>
+</section>
+</main>
+
+<footer>
+  <p>Sportswing is built on <a href="https://github.com/dicksontsai/sportifacts-3d">Sportifacts 3D</a> by Dickson Tsai (MIT). Body tracking by Google's MediaPipe. Voice made with Kokoro.</p>
+  <p><a href="https://github.com/natea/sportwings">Source code</a> <a href="THIRD_PARTY_NOTICES.md">Credits and licences</a></p>
+  <p>Also in the app: <a href="app.html#premier-tennis-serve">tennis serve</a>, <a href="app.html#golf">golf swing</a>, <a href="app.html#premier-baseball-fastball">baseball pitch</a>.</p>
+</footer>
+<script type="module" src="site/site.js"></script>
+</body>
+</html>

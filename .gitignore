@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+.impeccable/
+excalidraw.log
+video/out/
+.remotion/
+# certificates made by start-phone.command
+*.pem
+*.key
+*.crt
