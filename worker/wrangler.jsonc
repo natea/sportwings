@@ -1,0 +1,17 @@
+{
+  "name": "sportswing-contact",
+  "main": "contact.js",
+  "compatibility_date": "2026-05-25",
+  "workers_dev": false,
+  "preview_urls": false,
+  // The site itself stays on GitHub Pages. Only this address is the Worker's.
+  "routes": [{ "pattern": "api.sportswing.app", "custom_domain": true }],
+  "vars": { "ALLOWED_ORIGIN": "https://sportswing.app" },
+  // A copy of each message: "contact:<time>:<id>", deleted after 90 days.
+  "kv_namespaces": [{ "binding": "MESSAGES", "id": "eb98d9bbc03244868f0a5587c42a0da4" }],
+  // Where messages are emailed is the secret CONTACT_TO, not written here.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["contact@sportswing.app"] }],
+  // Five messages a minute from one address.
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "84170", "simple": { "limit": 5, "period": 60 } }],
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

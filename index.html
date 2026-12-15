@@ -27,7 +27,7 @@ if (/^#(basketball-coach|premier-|golf|build|sim-|hub)/.test(location.hash)) loc
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="mark" href="./" aria-label="Sportswing home"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 25C8 6 24 1 33 12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="34" cy="17" r="5.4" fill="#ff7a2f"/></svg>Sportswing</a>
-  <nav aria-label="Main"><a href="#video">Video</a><a href="#film">How to film</a><a href="#checks">What it checks</a><a class="go" href="app.html#basketball-coach">Open the coach</a></nav>
+  <nav aria-label="Main"><a href="#video">Video</a><a href="#film">How to film</a><a href="#checks">What it checks</a><a href="#sports">Other sports</a><a class="go" href="app.html#basketball-coach">Open the coach</a></nav>
 </header>
 
 <main id="main">
@@ -132,12 +132,31 @@ if (/^#(basketball-coach|premier-|golf|build|sim-|hub)/.test(location.hash)) loc
   <p>The tracking runs inside the page, on your own phone or laptop. Nothing is uploaded and no sound is recorded. There is no account to make and nothing to install.</p>
   <a class="btn" href="app.html#basketball-coach">Record a shot</a>
 </section>
+
+<section class="ask mint" id="sports" aria-labelledby="hs">
+  <div>
+    <h2 id="hs">Want a coach for your sport?</h2>
+    <p>Basketball is the only sport with a coach so far. If you want one for tennis, golf, baseball or something else, tell me which, and what you would use it for.</p>
+  </div>
+  <form id="contact" method="post" action="https://api.sportswing.app/contact" novalidate>
+    <fieldset>
+      <legend>Which sport?</legend>
+      <label><input type="checkbox" name="sports" value="tennis"><span>Tennis</span></label><label><input type="checkbox" name="sports" value="golf"><span>Golf</span></label><label><input type="checkbox" name="sports" value="baseball"><span>Baseball</span></label><label><input type="checkbox" name="sports" value="other"><span>Another sport</span></label>
+    </fieldset>
+    <label class="f" for="cName">Your name (optional)<input id="cName" name="name" type="text" autocomplete="name" maxlength="120"></label>
+    <label class="f" for="cEmail">Your email<input id="cEmail" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cNote"></label>
+    <label class="f wide" for="cMsg">What would you use it for? (optional)<textarea id="cMsg" name="message" rows="4" maxlength="5000" aria-describedby="cNote"></textarea></label>
+    <div class="trap" aria-hidden="true"><label for="cExtra">Leave this empty</label><input id="cExtra" name="extra" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit">Send</button>
+    <p id="cNote" role="status">Your message is emailed to me, and I use your address only to answer. A backup copy is deleted after 90 days.</p>
+  </form>
+</section>
 </main>
 
 <footer>
   <p>Sportswing is built on <a href="https://github.com/dicksontsai/sportifacts-3d">Sportifacts 3D</a> by Dickson Tsai (MIT). Body tracking by Google's MediaPipe. Voice made with Kokoro.</p>
   <p><a href="https://github.com/natea/sportwings">Source code</a> <a href="THIRD_PARTY_NOTICES.md">Credits and licences</a></p>
-  <p>Also in the app: <a href="app.html#premier-tennis-serve">tennis serve</a>, <a href="app.html#golf">golf swing</a>, <a href="app.html#premier-baseball-fastball">baseball pitch</a>.</p>
+  <p>Also in the app: <a href="app.html#premier-tennis-serve">tennis serve</a>, <a href="app.html#golf">golf swing</a>, <a href="app.html#premier-baseball-fastball">baseball pitch</a>. <a href="#sports">Ask for a coach for one of these</a>.</p>
 </footer>
 <script type="module" src="site/site.js"></script>
 </body>

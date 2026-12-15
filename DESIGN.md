@@ -34,10 +34,11 @@ Flat. White painted lines, not shadows or cards, separate things. The only shado
 - **Main button:** orange pill, deep green text, 60px high. White on hover.
 - **Moment buttons:** plain text on pink. The current one is a deep green pill.
 - **Checks list:** white rule, expanded heading, one plain question.
+- **Contact form:** on mint. Sports are outlined pills, deep green when picked. Fields are white with a deep green line.
 - **Court diagram:** drawn to look like the same court, with the camera position and distance on it.
 
 ## Do's and Don'ts
 - Do show the 3D player and real results. Don't invent players, quotes, user counts or accuracy figures.
-- Do keep basketball first. Other sports get one line in the footer.
+- Do keep basketball first. Other sports get the contact section at the end of the page and one line in the footer.
 - Do respect reduced motion: the sequence starts on Release and nothing plays by itself.
 - Don't add gradients, icon grids, or rows of cards.

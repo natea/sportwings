@@ -40,6 +40,7 @@ On a Mac you can double-click `start.command` instead. `start-phone.command` ser
 | `app.html`, `app.js` | The app |
 | `bball-coach.js` | Finds the shot, measures it and picks what to fix |
 | `lib/` | Camera recording, pose tracking, speech, the 3D player and vendored libraries |
+| `worker/` | The contact form's Cloudflare Worker, at `api.sportswing.app` |
 | `sims/` | The 3D simulations |
 | `voice/` | The coach's sentences, made ahead of time with Kokoro |
 | `video/` | The explainer video (Remotion) |
@@ -52,6 +53,17 @@ cd video && bun install && bunx remotion render src/index.ts Explainer ../media/
 ```
 
 Pushing to `main` publishes the site with GitHub Pages.
+
+## The contact form
+
+The landing page's form posts to a small Cloudflare Worker, because GitHub Pages cannot receive anything. It emails each message to the address in the secret `CONTACT_TO` and keeps a copy in KV for 90 days.
+
+```sh
+bun test worker
+cd worker && wrangler dev --var ALLOWED_ORIGIN:http://localhost:8417   # the form on localhost:8417 posts here
+wrangler deploy
+wrangler kv key list --binding MESSAGES --prefix contact: --remote      # the kept messages
+```
 
 ## Credits
 

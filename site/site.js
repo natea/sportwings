@@ -80,3 +80,24 @@ hear.onclick = () => at >= 0 ? stop() : (touched = true, pick('release'), play(0
 // the orbit clip only runs while it is on screen
 const orb = $('#orb');
 if (!still) new IntersectionObserver(es => es[0].isIntersecting ? orb.play().catch(() => {}) : orb.pause(), { threshold: .2 }).observe(orb); else orb.controls = true;
+
+// "Want a coach for your sport?": sent to the Worker in worker/. On localhost it goes to `wrangler dev`, never the real one.
+const form = $('#contact'), note = $('#cNote'), el = form.elements, idle = note.textContent;
+const say = (cls, text, field) => { form.className = cls; note.textContent = text; if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); } };
+form.oninput = () => { form.querySelectorAll('[aria-invalid]').forEach(f => f.removeAttribute('aria-invalid')); if (form.className) say('', idle); };
+form.onsubmit = async ev => {
+  ev.preventDefault();
+  if (form.className === 'busy') return;
+  const d = new FormData(form), sports = d.getAll('sports'), text = k => d.get(k).trim(), btn = form.querySelector('button');
+  if (!sports.length && !text('message')) return say('bad', 'Pick a sport, or write a line about what you want.', el.sports[0]);
+  if (sports.includes('other') && !text('message')) return say('bad', 'Write which sport you mean.', el.message);
+  if (!text('email') || !el.email.checkValidity()) return say('bad', 'Check your email address. I need it to answer you.', el.email);
+  say('busy', 'Sending…'); btn.disabled = true;
+  try {
+    const url = location.hostname === 'localhost' ? 'http://localhost:8787/contact' : form.action;
+    const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sports, name: text('name'), email: text('email'), message: text('message'), extra: text('extra') }) });
+    if (!r.ok) throw r.status;
+    form.reset(); say('sent', 'Sent. I will answer at the address you gave.');
+  } catch (e) { say('bad', e === 429 ? 'That is a lot of messages at once. Wait a minute and try again.' : 'That did not send. Nothing you wrote is lost: try again in a minute.'); }
+  btn.disabled = false;
+};
