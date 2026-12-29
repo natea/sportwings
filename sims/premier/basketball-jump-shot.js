@@ -10,7 +10,7 @@ export const PREMIER_BASKETBALL_JUMP_SHOT = {
   duration: 3,
   figure: {"shirt":"#1d428a","pants":"#f4f4f0","cap":false,"shorts":true,"sleeveless":true},
   camera: {"target":[-0.1,1.8,1.6],"distance":10.5,"view":"right","best":[-5.7,1.9,-4]},
-  environment: { surface: "wood", fixtures: [{"type":"hoop","pos":[0,3.048,4.191]}], lines: [
+  environment: { surface: "wood", venue: "hall", fixtures: [{"type":"hoop","pos":[0,3.048,4.191]}], lines: [
     {"from":[-7.62,5.791],"to":[7.62,5.791]},
     {"from":[-7.62,5.791],"to":[-7.62,-8.535]},
     {"from":[7.62,5.791],"to":[7.62,-8.535]},
